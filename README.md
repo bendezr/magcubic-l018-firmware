@@ -2,11 +2,11 @@
 
 `Allwinner H726` • `Android 14 TV` • `1GB RAM / 16GB ROM` • `Build: l018-h726_20261211.img`
 
-> High-performance, debloated custom firmware and flashing guide for the **Magcubic L018** projector. Resolves critical RAM starvation (boosting free memory from ~20 MB to ~430 MB with Assistant disabled by default), eliminates adware/telemetry, and adds the custom **PRHub v0.6.1** controller with calibrated picture and audio profiles, shortcut to android settings, factory menu.
+> High-performance, debloated custom firmware and flashing guide for the **Magcubic L018** projector. Resolves critical RAM starvation (boosting free memory from ~20 MB to ~380 MB with Assistant disabled by default), eliminates adware/telemetry, and adds the custom **PRHub v0.6.1** controller with calibrated picture and audio profiles, shortcut to android settings, factory menu.
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 <table>
   <tr>
@@ -25,19 +25,19 @@
 
 ---
 
-## 📥 Download Links
+## Download Links
 
 | Item | Description | Direct Link |
 | :--- | :--- | :--- |
 | **PRHub v0.6.1 APK** | **NEW:** Standalone system controller APK (fixed Clean & Exit not killing Katniss, instant memory cleaning, Katniss ON/OFF toggle) | **[Download prhub.apk](prhub.apk)** |
 | **Firmware with Root** | Cleaned stock system with pre-configured Root access | [Download from MEGA](https://mega.nz/folder/yYtCTaKR#1SRV57eHmnI-LdXAofpewQ) |
-| **Firmware with Root + Optimizations** | **Recommended:** Complete debloat, PRHub v0.6.1, calibrated picture/audio (Standard/Vivid/Custom Sharpness 50, Cinema 45, Custom Saturation 50), OEM Magisk preinstall, Katniss default OFF, 1024 MB ZRAM & Dalvik/ART heap tuning.<br>• **File:** `l018-h726_20261211.img`<br>• **SHA-256:** `7d90b6d86c1237eb29e2dff5541fed602ea9c079bd4742f23b952a9187396340` | [Download from MEGA](https://mega.nz/folder/dMYElIqY#NARE4DKCwyzCbLF3I-F0Ew) |
-| **Drivers**| **drivers.zip** Contains the official Amlogic USB burning mode drivers. Make sure to install them if your PC does not recognize the device when putting it into flashing mode. | [Download from MEGA](https://mega.nz/folder/dMYElIqY#NARE4DKCwyzCbLF3I-F0Ew) |
+| **Firmware with Root + Optimizations** | **Recommended:** Complete debloat, PRHub v0.6.1, calibrated picture/audio, OEM Magisk preinstall, Katniss default OFF (~380 MB free RAM), and more tuning.<br>• **File:** `l018-h726_20261211.img`<br>• **SHA-256:** `7d90b6d86c1237eb29e2dff5541fed602ea9c079bd4742f23b952a9187396340` | [Download from MEGA](https://mega.nz/folder/dMYElIqY#NARE4DKCwyzCbLF3I-F0Ew) |
+| **Drivers** | **drivers.zip** Contains the official Amlogic USB burning mode drivers. Make sure to install them if your PC does not recognize the device when putting it into flashing mode. | [Download from MEGA](https://mega.nz/folder/dMYElIqY#NARE4DKCwyzCbLF3I-F0Ew) |
 | **Flashing Utility** | OpenixSuit (Modern open-source flashing tool for Allwinner SoCs) | [OpenixSuit GitHub](https://github.com/YuzukiTsuru/OpenixSuit) |
 
 ---
 
-## 🚀 Step-by-Step Flashing Procedure
+## Step-by-Step Flashing Procedure
 
 1. **Download and install OpenixSuit** on your PC/laptop (Windows or Linux).
 2. If your PC does not recognize the device, extract and install the drivers from drivers.zip (hosted on MEGA).
@@ -63,17 +63,17 @@
 
 ---
 
-## 🛠️ Complete Technical Changelog (`Build: l018-h726_20261211.img`)
+## Complete Technical Changelog (`Build: l018-h726_20261211.img`)
 
-### 0. ⚡ RAM & ZRAM Optimization (`l018-h726_20261211.img`)
+### 0. RAM & ZRAM Optimization (`l018-h726_20261211.img`)
 * **Native 1024 MB ZRAM Config (`vendor/etc/init/hw/init.ram.rc`):** Fixed `ro.boot.dramsize=768/1024` to set `persist.sys.ramconfig=1024` at vendor init (`fstab.1024m`, 1024 MB zram backingdev, `sunxi_vm/swappiness=120`) instead of `512`.
 * **Dalvik/ART Heap Tuning (`vendor/build.prop`):**
-  * `dalvik.vm.heapstartsize`: `12m` → `5m` (lower initial RAM usage per process, more free RAM after boot)
-  * `dalvik.vm.heapminfree`: `2m` → `512k` (faster memory reclamation)
-  * `dalvik.vm.heapgrowthlimit`: `256m`, `dalvik.vm.heapsize`: `256m` → `512m` (better stability for heavy apps)
+  * `dalvik.vm.heapstartsize`: `12m` -> `5m` (lower initial RAM usage per process, more free RAM after boot)
+  * `dalvik.vm.heapminfree`: `2m` -> `512k` (faster memory reclamation)
+  * `dalvik.vm.heapgrowthlimit`: `256m`, `dalvik.vm.heapsize`: `256m` -> `512m` (better stability for heavy apps)
 
-### 1. 🧹 Deep Debloat & RAM Balance (Stock: 20–30 MB ➔ **Now: ~300 MB Free RAM**)
-* **RAM Reserve:** Stock firmware booted with a critically low 20–30 MB of free memory, causing aggressive low-memory-killer (LMKD) app terminations and video stuttering. Following comprehensive debloating and optimizations, the projector consistently maintains **~300 MB of free RAM** (>30% of total physical memory reserved for video buffers and smooth UI).
+### 1. Deep Debloat & RAM Balance (Stock: 20–30 MB -> **Now: ~380 MB Free RAM**)
+* **RAM Reserve:** Stock firmware booted with a critically low 20–30 MB of free memory, causing aggressive low-memory-killer (LMKD) app terminations and video stuttering. Following comprehensive debloating and optimizations, the projector consistently maintains **~380 MB of free RAM** (>38% of total physical memory reserved for video buffers and smooth UI).
 * **Bloatware, Adware & Telemetry Removed:**
   - `Tubesky.apk` (`com.allwinner.tubesky`): Removed fake YouTube clone, popup adware, and telemetry (-46 MB ROM).
   - `LatinIME.apk` (`com.android.inputmethod.latin`): Removed unoptimized smartphone keyboard (-18.6 MB ROM); replaced system-wide with LeanKey Keyboard.
@@ -98,9 +98,7 @@
   - `CtsShim` / `CtsShimPriv` (`com.android.cts.ctsshim`): Removed Google compatibility test dummies.
   - `BasicDreams.apk` (`com.android.dreams.basic`): Removed legacy AOSP screensaver.
 
----
-
-### 2. 🖥️ LuminaOS Launcher Overhaul (`LuminaOS_mod.apk`)
+### 2. LuminaOS Launcher Overhaul (`LuminaOS_mod.apk`)
 * **Fresh Desktop Application Tiles:**
   - **SmartTube:** Modern ad-free, sponsor-free YouTube client.
   - **Nova Video Player:** Primary video player for local USB drives and SMB home networks.
@@ -115,23 +113,19 @@
 * LuminaOS package trimmed from 31.7 MB down to 24.3 MB (unused Chinese assets and polling loops removed).
 * Preserved 100% native motorized focus, digital zoom, and cooling controls.
 
----
-
-### 3. 🎛️ Proprietary System Controller: PRHub v0.5.
-* **Real-Time RAM Monitor:** Live kernel-level reading from `/proc/meminfo` displayed in the header — shows real memory reserves (~300 MB free vs stock 20–30 MB).
-* **Expanded 8-Tile Symmetrical Grid (4×2) [NEW in v0.5]:**
+### 3. Proprietary System Controller: PRHub v0.6.1
+* **Real-Time RAM Monitor:** Live kernel-level reading from `/proc/meminfo` displayed in the header — shows real memory reserves (~380 MB free vs stock 20–30 MB).
+* **Expanded 8-Tile Symmetrical Grid (4x2):**
   - **Tile 1 (Projector Settings):** Digital zoom, orientation flipping (ceiling/mirror), and electronic focus adjustment.
   - **Tile 2 (Picture Mode):** Direct access to brightness, contrast, saturation, and image profiles.
   - **Tile 3 (HDMI Source):** Instant hardware video input switching to HDMI / AV.
   - **Tile 4 (Factory Menu):** Direct entry to the Allwinner engineer service menu.
   - **Tile 5 (Clean & Exit):** 1-Click background task termination and RAM cache flush (+80–120 MB free memory).
   - **Tile 6 (Android Settings):** Direct shortcut to Android TV Wi-Fi and Bluetooth configuration menus.
-  - **Tile 7 (Voice & Memory / Google Assistant Toggle) [NEW]:** 1-Click toggle to completely disable or enable Google Assistant (`com.google.android.katniss`). **Disabling Katniss shuts down background microphone listeners and frees up an additional ~80–100 MB of permanent RAM**, completely eliminating remote input lag and maximizing memory reserve for high-bitrate streaming!
-  - **Tile 8 (Telemetry HUD / Mini Dock) [NEW]:** Toggles a live translucent telemetry status bar overlay in the top-right corner displaying real-time CPU temperature, CPU clock frequency, available free RAM, and LED status.
+  - **Tile 7 (Voice & Memory / Google Assistant Toggle):** 1-Click toggle to completely disable or enable Google Assistant (`com.google.android.katniss`). **Disabling Katniss shuts down background microphone listeners and frees up an additional ~80–100 MB of permanent RAM**, completely eliminating remote input lag and maximizing memory reserve for high-bitrate streaming.
+  - **Tile 8 (Telemetry HUD / Mini Dock):** Toggles a live translucent telemetry status bar overlay in the top-right corner displaying real-time CPU temperature, CPU clock frequency, available free RAM, and LED status.
 
----
-
-### 4. 🎨 Picture Quality – Factory Menu Tweaks (`pq_factory_extern.ini` & `pqcontrol_custom_setting.xml`)
+### 4. Picture Quality – Factory Menu Tweaks (`pq_factory_extern.ini` & `pqcontrol_custom_setting.xml`)
 * **CTI & DCTI Disabled (`CTI_SETTINGS_PRE/POST_DCTI_ENABLE = 0`):** Eliminates chromatic aberration, purple fringing, and subtitle halos.
 * **DCI Disabled (`DCI_SETTINGS_ENABLE = 0`, `dci = "0"`):** Eliminates dynamic brightness pumping on dark-to-bright scene transitions.
 * **Black Extension & Pedestal Disabled (`BLACK_EXTENSION = 0`, `PEDESTAL = 0`):** Eliminates "Black Crush"; restores full shadow detail in dark movie scenes.
@@ -144,9 +138,7 @@
 * **Full RGB Range (`video_range_mode = "1"`) + `CM_ENABLE = 1`:** Eliminates color banding on skies and subtle color gradients.
 * **Calibrated Factory Baselines:** Brightness 50, Contrast 50, Saturation 50 (Custom), LED Backlight 100%.
 
----
-
-### 5. 🔊 Audio Quality – DSP & 10-Band Parametric Equalizer (PEQ)
+### 5. Audio Quality – DSP & 10-Band Parametric Equalizer (PEQ)
 * **Hardware Limiter AvcMulti -3 dB (`/vendor/etc/audio_userconfig.ini`):**
   - `msp_avc_enable = 1`, `msp_avc_limit = -3`
   - **Effect:** Prevents acoustic distortion, driver overextension, and speaker cabinet resonance during explosive movie scenes.
@@ -156,14 +148,12 @@
   - **Effect:** Natural acoustic reproduction with crisp dialogue intelligibility, smooth treble, and zero plastic cabinet resonance.
 * **Default Profile:** Enforced `USER` profile on system boot (`settings put system audio_mode USER`).
 
----
-
-### 6. 🧩 Smali Code Patches, Keyboard & Voice Search
+### 6. Smali Code Patches, Keyboard & Voice Search
 * **LeanKey Keyboard as Factory Default IME:**
   - Removed stock `LatinIME` from `/product/app/LatinIME/`.
   - Integrated LeanKey Keyboard (`org.liskovsoft.androidtv.rukeyboard`) with native TV remote navigation and multilingual support.
   - Startup script `instant_burst.sh` automatically enables and binds LeanKey as the default input method on initial boot.
-* **4-Point Keystone Correction (`tpjz_allwinner.apk`):** Removed vendor check `g_tpflag` in Smali ➔ unrestricted manual 4-corner trapezoid adjustment under any angle.
+* **4-Point Keystone Correction (`tpjz_allwinner.apk`):** Removed vendor check `g_tpflag` in Smali -> unrestricted manual 4-corner trapezoid adjustment under any angle.
 * **Katniss Voice Assistant (`katniss_clean_mod.apk`):**
   - Patched `GoogleAuthUtil` in Smali (enforced guest mode, no OAuth hangs).
   - Injected persistent `VoiceInteractionService` registration with background pre-warming.
@@ -173,19 +163,15 @@
   - Configured Android 14 App Links / Domain Verification (`pm set-app-links`) for `youtube.com` and `youtu.be`.
   - Voice search video clicks instantly redirect and play inside SmartTube without missing bridge errors.
 
----
-
-### 7. ⚡ Linux Kernel & Performance Tweaks (`instant_burst.sh`)
-* **CPU Governor (`schedutil`):** Raised minimum clock speed from 408 MHz to 720 MHz (`scaling_min_freq 720000`) ➔ zero UI lags or remote input delays.
-* **CPU Response:** `up_rate_limit_us 500` ➔ instantaneous frequency scaling under load.
-* **zRAM Memory:** LZ4 compression, `swappiness = 60`, `vfs_cache_pressure = 50` ➔ stable multitasking without unexpected background app termination.
-* **eMMC Storage Read:** `read_ahead_kb` increased from 128 KB to 512 KB ➔ faster app launch times.
-* **Window Animations:** Scaled down to 0.5x ➔ 2x snappier interface responsiveness.
+### 7. Linux Kernel & Performance Tweaks (`instant_burst.sh`)
+* **CPU Governor (`schedutil`):** Raised minimum clock speed from 408 MHz to 720 MHz (`scaling_min_freq 720000`) -> zero UI lags or remote input delays.
+* **CPU Response:** `up_rate_limit_us 500` -> instantaneous frequency scaling under load.
+* **zRAM Memory:** LZ4 compression, `swappiness = 60`, `vfs_cache_pressure = 50` -> stable multitasking without unexpected background app termination.
+* **eMMC Storage Read:** `read_ahead_kb` increased from 128 KB to 512 KB -> faster app launch times.
+* **Window Animations:** Scaled down to 0.5x -> 2x snappier interface responsiveness.
 * **System Security & Hardening:** ADB over TCP/IP (port 5555) completely closed, adbd daemon stopped on boot, and `ro.adb.secure=1` enforced to eliminate unauthorized remote LAN access.
 
----
-
-### 8. 📦 Preloaded Applications (Original Signatures Preserved)
+### 8. Preloaded Applications (Original Signatures Preserved)
 * **SmartTube (org.smarttube.stable 32-bit armeabi-v7a):**
   - Dedicated native 32-bit build (version 32.68).
   - Native shared libraries (`libj2v8.so`, `libcronet`, `libconscrypt`) extracted directly to `/product/app/SmartTube/lib/arm/`, fully resolving the *"j2v8 native library not loaded"* crash.
@@ -199,7 +185,7 @@
 
 ---
 
-## ⚖️ Author, Credits & Disclaimer
+## Author, Credits & Disclaimer
 
 * **Author & Maintainer:** [@bendezr](https://github.com/bendezr)
 * **Project Repository:** [magcubic-l018-firmware](https://github.com/bendezr/magcubic-l018-firmware)
