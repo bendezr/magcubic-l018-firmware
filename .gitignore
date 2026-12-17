@@ -39,6 +39,13 @@ __pycache__/
 *.pem
 *.rsa
 
+# Separate local build working folders for the two firmware lines
+l018-h726_20261211/
+l018-h726newaf_20261217/
+!2026/
+!org/
+*.fex
+
 # Loose images in root (keep assets)
 /*.png
 /*.jpg

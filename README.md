@@ -1,6 +1,6 @@
 # Magcubic L018 – Custom Firmware & Optimization Guide
 
-`Allwinner H726` • `Android 14 TV` • `1GB RAM / 16GB ROM` • `Build: l018-h726_20261211.img`
+`Allwinner H726` • `Android 14 TV` • `1GB RAM / 16GB ROM` • `Build: l018-h726_20261211.img / l018-h726newaf_20261217.img`
 
 > High-performance, debloated custom firmware and flashing guide for the **Magcubic L018** projector. Resolves critical RAM starvation (boosting free memory from ~20 MB to ~380 MB with Assistant disabled by default), eliminates adware/telemetry, and adds the custom **PRHub v0.6.1** controller with calibrated picture and audio profiles, shortcut to android settings, factory menu.
 
@@ -25,13 +25,25 @@
 
 ---
 
+## Which Firmware Version Should You Flash?
+
+Before downloading, check which version your projector uses on the stock system:
+
+1. Open **Settings → About → UI version** on your projector.
+2. Check the version string shown there:
+   - **`projector.2025...`** → Flash **`l018-h726_20261211.img`** — For the 2025 hardware revision, faster performance and more free RAM.
+   - **`projector.2026...`** → Flash **`l018-h726newaf_20261217.img`** — For the newer hardware revision of the projector, required for autofocus support on newer units.
+
+---
+
 ## Download Links
 
 | Item | Description | Direct Link |
 | :--- | :--- | :--- |
 | **PRHub v0.6.1 APK** | **NEW:** Standalone system controller APK (fixed Clean & Exit not killing Katniss, instant memory cleaning, Katniss ON/OFF toggle) | **[Download prhub.apk](prhub.apk)** |
 | **Firmware with Root** | Cleaned stock system with pre-configured Root access | [Download from MEGA](https://mega.nz/folder/yYtCTaKR#1SRV57eHmnI-LdXAofpewQ) |
-| **Firmware with Root + Optimizations** | **Recommended:** Complete debloat, PRHub v0.6.1, calibrated picture/audio, OEM Magisk preinstall, Katniss default OFF (~380 MB free RAM), and more tuning.<br>• **File:** `l018-h726_20261211.img`<br>• **SHA-256:** `7d90b6d86c1237eb29e2dff5541fed602ea9c079bd4742f23b952a9187396340` | [Download from MEGA](https://mega.nz/folder/dMYElIqY#NARE4DKCwyzCbLF3I-F0Ew) |
+| **Firmware with Root + Optimizations** | **For 2025 Hardware Revision:** Complete debloat, PRHub v0.6.1, calibrated picture/audio, OEM Magisk preinstall, Katniss default OFF (~380 MB free RAM), faster responsiveness, and more tuning.<br>• **File:** `l018-h726_20261211.img`<br>• **SHA-256:** `7d90b6d86c1237eb29e2dff5541fed602ea9c079bd4742f23b952a9187396340` | [Download from MEGA](https://mega.nz/folder/dMYElIqY#NARE4DKCwyzCbLF3I-F0Ew) |
+| **Firmware for Newer Hardware Revision** | **Root + Optimizations:** Built for the newer hardware revision of the projector. Includes Root, complete debloat, PRHub v0.6.1, calibrated picture/audio, and autofocus support on newer units.<br>• **File:** `l018-h726newaf_20261217.img`<br>• **SHA-256:** `ca7611ceb34a7db019273db8a56fdc6e8099f8268fb767cfc1e4aa61ebad11d2` | [Download from MEGA](https://mega.nz/folder/dMYElIqY#NARE4DKCwyzCbLF3I-F0Ew) |
 | **Drivers** | **drivers.zip** Contains the official Amlogic USB burning mode drivers. Make sure to install them if your PC does not recognize the device when putting it into flashing mode. | [Download from MEGA](https://mega.nz/folder/dMYElIqY#NARE4DKCwyzCbLF3I-F0Ew) |
 | **Flashing Utility** | OpenixSuit (Modern open-source flashing tool for Allwinner SoCs) | [OpenixSuit GitHub](https://github.com/YuzukiTsuru/OpenixSuit) |
 
