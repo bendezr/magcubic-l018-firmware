@@ -27,12 +27,21 @@
 
 ## Which Firmware Version Should You Flash?
 
-Before downloading, check which version your projector uses on the stock system:
+> [!WARNING]
+> **Both builds are for `h726_p1` boards only.** Flashing them on an **`h726_p2`** unit results in a white lamp and no boot (recoverable via FEL).
 
-1. Open **Settings → About → UI version** on your projector.
-2. Check the version string shown there:
-   - **`projector.2025...`** → Flash **`l018-h726_20261211.img`** — For the 2025 hardware revision, faster performance and more free RAM.
-   - **`projector.2026...`** → Flash **`l018-h726newaf_20261217.img`** — For the newer hardware revision of the projector, required for autofocus support on newer units.
+Before downloading, open **Settings → About → UI version** on your stock system and check the **exact** version string:
+
+### Tested and confirmed exact versions (`h726_p1`)
+- **`projector.20251202.150712`** → Flash **`l018-h726_20261211.img`** (`h726_p1`, 2025 revision — faster performance and more free RAM).
+- **`projector.20261113.102719`** → Flash **`l018-h726newaf_20261217.img`** (`h726_p1`, 2026 revision — required for newer autofocus/sensor hardware).
+
+### Confirmed incompatible (`h726_p2` — do not flash)
+- **`Projector.20260318.111125`**
+- **`Projector.20260820.173302`**
+
+> [!NOTE]
+> **Any other `UI version` is untested.** Even other `h726_p1` units may have different sensors/AF or hardware components (for example, the two tested `h726_p1` builds already differ in IMU sensors and backlight PWM settings). Flash at your own risk.
 
 ---
 
